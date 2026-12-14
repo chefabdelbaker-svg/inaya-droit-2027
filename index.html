@@ -665,7 +665,7 @@ ${ul(["Moyennes de sites étudiants : studio 1 180 €, T2 1 677 €, T3 2 241 �
 <p>Ces chiffres montrent qu'un studio étudiant à Paris coûte environ 1 000 à 1 300 € par mois.</p>`);
 
 add(52,"Budget familial parisien",`
-<p>Un budget simple à ajuster. Remplis les lignes que tu connais, laisse à zéro les autres.</p>${W('family')}
+<p>Un budget annuel simple à ajuster. Chaque ligne a sa période : le loyer, le transport et la nourriture se saisissent <b>par mois</b>, l'école et les frais annuels <b>par an</b>. Le total est converti en euros par an, avec la moyenne par mois. Remplis les lignes que tu connais, laisse à zéro les autres.</p><p>Repère : le loyer seul d'un T3 à 2 241 € par mois représente <b>26 892 € par an</b>.</p>${W('family')}
 ${note("Les loyers de référence viennent de moyennes de sites immobiliers. Les frais d'école privée et les dépenses courantes sont à remplir avec des devis réels.","warn")}`);
 
 /* ===== PARTIE 8 ===== */
@@ -953,7 +953,7 @@ CH[50].b=`<p>Le schéma place les lieux clés de la famille. Pour la vraie carte
  ["Campus L1-L2 → école de Nouriya",fk(km(GEO.cas,GEO.eco)),wk(km(GEO.cas,GEO.eco))],
  ["Accenture → école de Nouriya",fk(km(GEO.acc,GEO.eco)),wk(km(GEO.acc,GEO.eco))]])}
 ${note("Positions approximatives : à vérifier avec les liens ci-dessus avant toute décision. Les temps en transports dépendent du métro et des horaires.","warn")}`;
-CH[51].b+=`<h2>Le scénario : un appartement partagé à trois</h2><p>Le plan : un seul logement pour Inaya, Hissam et Nouriya, plutôt que plusieurs studios. Repère de prix : un T3 coûte en moyenne <b>2 241 €</b> par mois sur les sites étudiants cités plus haut. Un appartement plus grand que le T3 n'a pas été chiffré, il faut le demander aux agences.</p>${ul(["Le calcul précis du partage entre Hissam, Inaya et les parents reste à décider en famille.","Chercher le logement près des Gobelins ou de la Place d'Italie, qui équilibrent les trajets (voir chapitre 47).","Prévoir la caution et les honoraires d'agence, qui s'ajoutent au premier mois."])}`;
+CH[51].b+=`<h2>Le scénario : un appartement partagé à trois</h2><p>Le plan : un seul logement pour Inaya, Hissam et Nouriya, plutôt que plusieurs studios. Repère de prix : un T3 coûte en moyenne <b>2 241 € par mois</b> (soit 26 892 € par an) sur les sites étudiants cités plus haut. Un appartement plus grand que le T3 n'a pas été chiffré, il faut le demander aux agences.</p>${ul(["Le calcul précis du partage entre Hissam, Inaya et les parents reste à décider en famille.","Chercher le logement près des Gobelins ou de la Place d'Italie, qui équilibrent les trajets (voir chapitre 47).","Prévoir la caution et les honoraires d'agence, qui s'ajoutent au premier mois."])}`;
 
 /* Avis : application + résumé visible */
 const AVIS={21:"Peu d'avis (2) : pas de note fiable",22:"3,7/5 · 95 avis (Diplomeo)",23:"Avis dispersés, pas de note fiable",24:"LLB 3,9/5 · 136 avis (Uni Guide)",25:"LLB 4/5 · 338 avis (Uni Guide)",26:"Scots Law 4,2/5 · 543 avis (Uni Guide)",27:"3,83/5 · 206 avis (iAgora)",28:"Un seul avis : pas de note",29:"4,6/5 mais 10 avis seulement",30:"Aucun avis indépendant trouvé",31:"Aucun avis trouvé"};
@@ -1029,17 +1029,20 @@ function wBudget(el){
 }
 
 function wFamily(el){
-  const L=[['Loyer du logement familial (moyenne T3 des sites étudiants)',2241],['École primaire privée (à demander)',0],['Transport (Navigo, etc.)',0],['Alimentation et dépenses courantes',0],['Autres',0]];
-  const v=L.map(x=>x[1]);let cur='EUR';
+  // chaque ligne : libellé, montant, période ('m' = par mois, 'a' = par an)
+  const L=[['Loyer du logement familial (repère : T3 à 2 241 € par mois)',2241,'m'],['École de Nouriya (repère : 1 200 à 3 000 € par an sous contrat, plus pour une école internationale)',0,'a'],['Transport (Navigo, etc.)',0,'m'],['Alimentation et dépenses courantes',0,'m'],['Assurances, impôts locaux et frais annuels',0,'a'],['Autres',0,'m']];
+  const v=L.map(x=>({n:x[1],p:x[2]}));let cur='EUR';
   const draw=()=>{
-    const fees=(178+105)/12;
-    const tot=v.reduce((a,b)=>a+b,0)+fees;
+    const univ=283; // par an : 178 € + 105 € de CVEC
+    const an=v.reduce((s,x)=>s+(x.p==='m'?x.n*12:x.n),0)+univ;
+    const mo=an/12;
     el.innerHTML=`<div class="ctrl"><button class="pill" data-v="EUR" aria-pressed="${cur==='EUR'}">Euros</button><button class="pill" data-v="SAR" aria-pressed="${cur==='SAR'}">Riyals (SAR)</button></div>
-    <div style="display:grid;gap:6px">${L.map((x,i)=>`<label style="display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px">${x[0]}<input type="number" min="0" step="10" data-i="${i}" value="${v[i]}"></label>`).join('')}
-    <div style="display:flex;justify-content:space-between;font-size:15px"><span>Frais universitaires d'Inaya par mois (283 € par an)</span><span>${fmt(fees,cur)}</span></div></div>
-    <div class="res"><div style="font-size:14px;color:var(--muted)">Total mensuel estimé</div><div class="big" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--rose)">${fmt(tot,cur)}</div><div style="font-size:14px;color:var(--muted)">Soit ${fmt(tot*12,cur)} par an</div></div>`;
+    <div style="display:grid;gap:12px">${L.map((x,i)=>`<div style="font-size:15px"><div style="margin-bottom:4px">${x[0]}</div><div style="display:flex;gap:8px;align-items:center"><input type="number" min="0" step="10" data-i="${i}" value="${v[i].n}" aria-label="${x[0]}"><select data-p="${i}" aria-label="Période"><option value="m"${v[i].p==='m'?' selected':''}>par mois</option><option value="a"${v[i].p==='a'?' selected':''}>par an</option></select><span style="margin-left:auto;color:var(--muted);font-size:14px">= ${fmt(v[i].p==='m'?v[i].n*12:v[i].n,cur)} par an</span></div></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;font-size:15px;gap:10px"><span>Frais universitaires d'Inaya (283 € par an : 178 € + 105 € de CVEC)</span><span>${fmt(univ,cur)} par an</span></div></div>
+    <div class="res"><div style="font-size:14px;color:var(--muted)">Budget annuel estimé</div><div class="big" style="font-family:var(--display);font-weight:800;font-size:30px;color:var(--rose)">${fmt(an,cur)}</div><div style="font-size:14px;color:var(--muted)">Soit ${fmt(mo,cur)} par mois en moyenne</div></div>`;
     $$('button',el).forEach(b=>b.onclick=()=>{cur=b.dataset.v;draw();});
-    $$('input',el).forEach(i=>i.onchange=()=>{v[+i.dataset.i]=Math.max(0,+i.value||0);draw();});
+    $$('input',el).forEach(i=>i.onchange=()=>{v[+i.dataset.i].n=Math.max(0,+i.value||0);draw();});
+    $$('select',el).forEach(s=>s.onchange=()=>{v[+s.dataset.p].p=s.value;draw();});
   };
   draw();
 }
