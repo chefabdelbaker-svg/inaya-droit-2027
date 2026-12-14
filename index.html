@@ -319,7 +319,7 @@ const PARTS=[
  {n:4,t:"Les universités à privilégier",d:"Paris 1, Assas, Strasbourg, Édimbourg, King's College, Glasgow, Leiden, Abu Dhabi, Dubaï, Riyad, Qatar et Koweït."},
  {n:5,t:"Le grand comparatif",d:"Coûts, durées, sélectivité, langues, prestige, insertion. Avec comparateur et simulateur."},
  {n:6,t:"Les meilleures stratégies de parcours",d:"Les chemins possibles, expliqués étape par étape."},
- {n:7,t:"Famille à Paris",d:"Le scénario famille : Inaya à la Sorbonne, Issam chez Accenture, Nouria à l'école, un appartement partagé à trois. Quartiers, distances, loyers et budget."},
+ {n:7,t:"Famille à Paris",d:"Le scénario famille : Inaya à la Sorbonne, Hissam chez Accenture, Nouriya à l'école, un appartement partagé à trois. Quartiers, distances, loyers et budget."},
  {n:8,t:"Prendre sa décision",d:"Pour et contre, erreurs à éviter, calendrier 2027, classement, recommandations, feuille de route."}
 ];
 const PRANGE={1:[1,6],2:[7,13],3:[14,20],4:[21,31],5:[32,39],6:[40,45],7:[46,52],8:[53,59]};
@@ -897,17 +897,17 @@ ${note("Frais, âges accueillis et disponibilités changent chaque année. Les c
 <p class="src">Sources : enseignement-prive.info · en.ecolem.fr · world-schools.com · ecolejeanninemanuel.org · cdn.paris.fr (liste des écoles publiques bilingues).</p>`);
 
 /* Partie 7 : scénario Famille à Paris */
-PARTS[6].d="Le scénario famille : Inaya à la Sorbonne, Issam chez Accenture, Nouria à l'école, un appartement partagé à trois. Quartiers, distances, loyers et budget.";
-CH[46].b=`<div class="note"><b>Le scénario « Famille à Paris ».</b> Inaya étudie le droit à la Sorbonne (la fiche de l'université est au <a href="#c21">chapitre 21</a>). Son frère Issam travaille chez Accenture, sa petite sœur Nouria est scolarisée à Paris, et la famille vit dans un appartement partagé à trois. Paris garde un budget plus doux que le Royaume-Uni. Cette partie répond à une seule question : où habiter pour que les trois trajets restent courts.</div>`+CH[46].b;
-CH[49].b=`<p><b>Pourquoi Accenture ?</b> Parce qu'Issam, le frère d'Inaya, y travaille. Les distances de la partie suivante servent à choisir un quartier où ses trajets, ceux d'Inaya et celui de l'école de Nouria restent raisonnables.</p>`+CH[49].b.replace(/^<p><b>Pourquoi Accenture \?<\/b>.*?<\/p>/,'');
-CH[21].b+=`<div class="note"><b>Vivre à Paris en famille.</b> Cette fiche présente la faculté. Le scénario complet (appartement à trois, école de Nouria, distances jusqu'à Accenture, loyers, budget) est dans la <a href="#p7">partie 7 : Famille à Paris</a>.</div>`;
+PARTS[6].d="Le scénario famille : Inaya à la Sorbonne, Hissam chez Accenture, Nouriya à l'école, un appartement partagé à trois. Quartiers, distances, loyers et budget.";
+CH[46].b=`<div class="note"><b>Le scénario « Famille à Paris ».</b> Inaya étudie le droit à la Sorbonne (la fiche de l'université est au <a href="#c21">chapitre 21</a>). Son frère Hissam travaille chez Accenture, sa petite sœur Nouriya est scolarisée à Paris, et la famille vit dans un appartement partagé à trois. Paris garde un budget plus doux que le Royaume-Uni. Cette partie répond à une seule question : où habiter pour que les trois trajets restent courts.</div>`+CH[46].b;
+CH[49].b=`<p><b>Pourquoi Accenture ?</b> Parce qu'Hissam, le frère d'Inaya, y travaille. Les distances de la partie suivante servent à choisir un quartier où ses trajets, ceux d'Inaya et celui de l'école de Nouriya restent raisonnables.</p>`+CH[49].b.replace(/^<p><b>Pourquoi Accenture \?<\/b>.*?<\/p>/,'');
+CH[21].b+=`<div class="note"><b>Vivre à Paris en famille.</b> Cette fiche présente la faculté. Le scénario complet (appartement à trois, école de Nouriya, distances jusqu'à Accenture, loyers, budget) est dans la <a href="#p7">partie 7 : Famille à Paris</a>.</div>`;
 
 /* Données géographiques approximatives (latitude, longitude) */
 const GEO={
- acc:{n:"Accenture",s:"118-122 av. de France",la:48.8300,lo:2.3762,c:"#7c55d6",who:"Issam",a:"m",dx:0,dy:-44},
+ acc:{n:"Accenture",s:"118-122 av. de France",la:48.8300,lo:2.3762,c:"#7c55d6",who:"Hissam",a:"m",dx:0,dy:-44},
  cas:{n:"Campus L1-L2",s:"17 rue Saint-Hippolyte",la:48.8350,lo:2.3500,c:"#c2285f",who:"Inaya",a:"s",dx:16,dy:-16},
  pan:{n:"Panthéon (L3)",s:"12 place du Panthéon",la:48.8465,lo:2.3459,c:"#c2285f",who:"Inaya",a:"s",dx:16,dy:-4},
- eco:{n:"École Saint-Marcel",s:"16 rue Pirandello",la:48.8326,lo:2.3510,c:"#b8956a",who:"Nouria",a:"s",dx:16,dy:34}
+ eco:{n:"École Saint-Marcel",s:"16 rue Pirandello",la:48.8326,lo:2.3510,c:"#b8956a",who:"Nouriya",a:"s",dx:16,dy:34}
 };
 const ZONES=[
  {n:"Tolbiac - BnF",la:48.8295,lo:2.3780},
@@ -933,27 +933,27 @@ function mapSVG(){
 }
 const gm=(q)=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const gdir=(a,b,m)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a)}&destination=${encodeURIComponent(b)}&travelmode=${m}`;
-const quartierTable=()=>tbl(["Quartier","Accenture (Issam)","Campus L1-L2 (Inaya)","Panthéon L3 (Inaya)","École (Nouria)"],ZONES.map(z=>[`<b>${z.n}</b>`,...['acc','cas','pan','eco'].map(k=>{const d=km(z,GEO[k]);return fk(d)+'<br><span class="sm">à pied env. '+wk(d)+'</span>'})]));
+const quartierTable=()=>tbl(["Quartier","Accenture (Hissam)","Campus L1-L2 (Inaya)","Panthéon L3 (Inaya)","École (Nouriya)"],ZONES.map(z=>[`<b>${z.n}</b>`,...['acc','cas','pan','eco'].map(k=>{const d=km(z,GEO[k]);return fk(d)+'<br><span class="sm">à pied env. '+wk(d)+'</span>'})]));
 CH[47].b+=`<h2>Les trois trajets, quartier par quartier</h2><p>Chaque ligne donne la distance à vol d'oiseau entre le centre approximatif du quartier et les trois lieux de la famille. Le temps à pied compte un détour de 25 % et 12 minutes par kilomètre.</p>${quartierTable()}${note("Lecture : le Tolbiac - BnF est le plus proche d'Accenture mais le plus éloigné du campus L1-L2 et de l'école. La Place d'Italie et les Gobelins équilibrent mieux les trois trajets. Estimations à confirmer avec un calculateur d'itinéraire.","warn")}`;
 CH[50].b=`<p>Le schéma place les lieux clés de la famille. Pour la vraie carte et les vrais temps de trajet, chaque lien ouvre l'adresse ou l'itinéraire dans Google Maps.</p>${mapSVG()}
 <h2>Ouvrir la vraie carte</h2>${ul([
  lk(gm("118 avenue de France 75013 Paris"),"Accenture, 118 avenue de France")+" (siège, Paris 13e)",
  lk(gm("17 rue Saint-Hippolyte 75013 Paris"),"Campus René Cassin, 17 rue Saint-Hippolyte")+" (L1-L2)",
  lk(gm("12 place du Panthéon 75005 Paris"),"Centre Panthéon, 12 place du Panthéon")+" (L3)",
- lk(gm("16 rue Pirandello 75013 Paris"),"École Saint-Marcel, 16 rue Pirandello")+" (Nouria)"])}
+ lk(gm("16 rue Pirandello 75013 Paris"),"École Saint-Marcel, 16 rue Pirandello")+" (Nouriya)"])}
 <h2>Itinéraires en transports</h2>${ul([
  lk(gdir("118 avenue de France 75013 Paris","17 rue Saint-Hippolyte 75013 Paris","transit"),"Accenture vers le campus L1-L2"),
  lk(gdir("118 avenue de France 75013 Paris","12 place du Panthéon 75005 Paris","transit"),"Accenture vers le Panthéon"),
  lk(gdir("17 rue Saint-Hippolyte 75013 Paris","12 place du Panthéon 75005 Paris","walking"),"Campus L1-L2 vers le Panthéon, à pied"),
- lk(gdir("16 rue Pirandello 75013 Paris","17 rue Saint-Hippolyte 75013 Paris","walking"),"École de Nouria vers le campus, à pied")])}
+ lk(gdir("16 rue Pirandello 75013 Paris","17 rue Saint-Hippolyte 75013 Paris","walking"),"École de Nouriya vers le campus, à pied")])}
 <h2>Distances à vol d'oiseau</h2>${tbl(["Trajet","Distance","À pied (estimé)"],[
  ["Accenture → campus L1-L2",fk(km(GEO.acc,GEO.cas)),wk(km(GEO.acc,GEO.cas))],
  ["Accenture → Panthéon (L3)",fk(km(GEO.acc,GEO.pan)),wk(km(GEO.acc,GEO.pan))],
  ["Campus L1-L2 → Panthéon",fk(km(GEO.cas,GEO.pan)),wk(km(GEO.cas,GEO.pan))],
- ["Campus L1-L2 → école de Nouria",fk(km(GEO.cas,GEO.eco)),wk(km(GEO.cas,GEO.eco))],
- ["Accenture → école de Nouria",fk(km(GEO.acc,GEO.eco)),wk(km(GEO.acc,GEO.eco))]])}
+ ["Campus L1-L2 → école de Nouriya",fk(km(GEO.cas,GEO.eco)),wk(km(GEO.cas,GEO.eco))],
+ ["Accenture → école de Nouriya",fk(km(GEO.acc,GEO.eco)),wk(km(GEO.acc,GEO.eco))]])}
 ${note("Positions approximatives : à vérifier avec les liens ci-dessus avant toute décision. Les temps en transports dépendent du métro et des horaires.","warn")}`;
-CH[51].b+=`<h2>Le scénario : un appartement partagé à trois</h2><p>Le plan : un seul logement pour Inaya, Issam et Nouria, plutôt que plusieurs studios. Repère de prix : un T3 coûte en moyenne <b>2 241 €</b> par mois sur les sites étudiants cités plus haut. Un appartement plus grand que le T3 n'a pas été chiffré, il faut le demander aux agences.</p>${ul(["Le calcul précis du partage entre Issam, Inaya et les parents reste à décider en famille.","Chercher le logement près des Gobelins ou de la Place d'Italie, qui équilibrent les trajets (voir chapitre 47).","Prévoir la caution et les honoraires d'agence, qui s'ajoutent au premier mois."])}`;
+CH[51].b+=`<h2>Le scénario : un appartement partagé à trois</h2><p>Le plan : un seul logement pour Inaya, Hissam et Nouriya, plutôt que plusieurs studios. Repère de prix : un T3 coûte en moyenne <b>2 241 €</b> par mois sur les sites étudiants cités plus haut. Un appartement plus grand que le T3 n'a pas été chiffré, il faut le demander aux agences.</p>${ul(["Le calcul précis du partage entre Hissam, Inaya et les parents reste à décider en famille.","Chercher le logement près des Gobelins ou de la Place d'Italie, qui équilibrent les trajets (voir chapitre 47).","Prévoir la caution et les honoraires d'agence, qui s'ajoutent au premier mois."])}`;
 
 /* Avis : application + résumé visible */
 const AVIS={21:"Peu d'avis (2) : pas de note fiable",22:"3,7/5 · 95 avis (Diplomeo)",23:"Avis dispersés, pas de note fiable",24:"LLB 3,9/5 · 136 avis (Uni Guide)",25:"LLB 4/5 · 338 avis (Uni Guide)",26:"Scots Law 4,2/5 · 543 avis (Uni Guide)",27:"3,83/5 · 206 avis (iAgora)",28:"Un seul avis : pas de note",29:"4,6/5 mais 10 avis seulement",30:"Aucun avis indépendant trouvé",31:"Aucun avis trouvé"};
